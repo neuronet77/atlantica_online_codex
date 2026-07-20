@@ -1,7 +1,7 @@
 [CENTER][SIZE="6"][B]Atlantica Codex[/B][/SIZE]
-[SIZE="3"][I]A complete, self-hosted reference for Atlantica Online — built straight from the game client[/I][/SIZE][/CENTER]
+[SIZE="3"][I]A complete, self-hosted reference for Atlantica Online — built straight from the game client[/I][/SIZE]
 
-[HR][/HR]
+▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬[/CENTER]
 
 Hey epvp,
 
@@ -44,16 +44,17 @@ Maps index:
 [/SPOILER]
 
 [SIZE="4"][B]How it works / setup[/B][/SIZE]
-It's [B]Next.js + MariaDB[/B] with a Node ETL pipeline that decrypts the client's own files (no external data dumps).
-[LIST=1]
-[*][ICODE]npm install[/ICODE]
-[*][ICODE]cp .env.example .env[/ICODE] and set your client path + DB login (language is configurable — ENG/GER/RUS/…)
-[*][ICODE]npm run codex[/ICODE]  — creates the DB and fills it from the client (~1 minute)
-[*][ICODE]npm run dev[/ICODE]  — open [ICODE]http://localhost:4000[/ICODE]
-[/LIST]
+It's [B]Next.js + MariaDB[/B] with a Node ETL pipeline that decrypts the client's own files (no external data dumps). Getting it running:
+
+[CODE]
+npm install
+cp .env.example .env      # set your client path + DB login (language: ENG/GER/RUS/...)
+npm run codex             # creates the DB and fills it from the client (~1 minute)
+npm run dev               # open http://localhost:4000
+[/CODE]
 
 [SIZE="4"][B]Download / source[/B][/SIZE]
-Open source, MIT-spirited, PRs welcome:
+Open source, PRs welcome:
 [URL="https://github.com/neuronet77/atlantica_online_codex"][B]github.com/neuronet77/atlantica_online_codex[/B][/URL]
 
 [SIZE="1"][I]Unofficial, fan-made reference. Not affiliated with, endorsed by, or sponsored by NDOORS / Valofe. All game data and assets remain the property of their respective owners; nothing copyrighted is redistributed — the tool reads your own local client.[/I][/SIZE]

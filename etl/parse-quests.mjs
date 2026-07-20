@@ -88,7 +88,9 @@ function parseBlock(fileCode, qid, body) {
     for (let i = 1; i < rows.length; i++) {
       const d = cols(rows[i]);
       if (!d[0] || d[0] === '0') continue;
-      conditions.push({ seq: conditions.length, condType: d[0], target: d[1] || '', targetName: monMap.get(d[1]) || '', cnt: +d[2] || 0, mapIndex: +d[3] || -1, posX: +d[4] || 0, posY: +d[5] || 0, radius: +d[6] || 0, condTxt: d[8] || '' });
+      // QUIZ conditions store the answer as a quest-text key (e.g. scn9_1.4503.cond.quiz) in `target`, not a monster.
+      const targetName = /QUIZ/i.test(d[0]) ? resolveConv(d[1]) : (monMap.get(d[1]) || '');
+      conditions.push({ seq: conditions.length, condType: d[0], target: d[1] || '', targetName, cnt: +d[2] || 0, mapIndex: +d[3] || -1, posX: +d[4] || 0, posY: +d[5] || 0, radius: +d[6] || 0, condTxt: d[8] || '' });
     }
   }
   const rewards = [];

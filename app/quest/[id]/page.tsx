@@ -25,12 +25,15 @@ const COND_LABEL: Record<string, string> = {
   QUEST_CLEAR_COND_LEVELUP: 'Reach a level',
   QUEST_CLEAR_COND_MAKEITEM: 'Craft item',
   QUEST_CLEAR_COND_COLLECT: 'Collect item',
+  QUEST_CLEAR_COND_QUIZ: 'Quiz',
 };
 const prettyCond = (t: string) => COND_LABEL[t] || t.replace(/^QUEST_CLEAR_COND_/, '').replace(/_/g, ' ').toLowerCase();
 
 function describeGoal(c: Cond) {
-  const rawTarget = c.target && c.target !== '0' && c.target !== '-1' ? c.target : '';
+  // internal keys (e.g. quiz answer text keys) contain dots — never show them raw as a fallback
+  const rawTarget = c.target && c.target !== '0' && c.target !== '-1' && !c.target.includes('.') ? c.target : '';
   const tgt = c.target_name || rawTarget;
+  if (c.cond_type === 'QUEST_CLEAR_COND_QUIZ') return tgt ? `Quiz — answer: ${tgt}` : 'Quiz';
   if (c.cond_type === 'QUEST_CLEAR_COND_KILLMON') return `Defeat ${c.cnt}× ${tgt || 'enemy'}`;
   if (tgt) return `${prettyCond(c.cond_type)} — ${tgt}${c.cnt > 1 ? ` ×${c.cnt}` : ''}`;
   return prettyCond(c.cond_type) + (c.cnt > 1 ? ` ×${c.cnt}` : '');

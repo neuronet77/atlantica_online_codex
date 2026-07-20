@@ -1,0 +1,59 @@
+[CENTER][SIZE="6"][B]Atlantica Codex[/B][/SIZE]
+[SIZE="3"][I]A complete, self-hosted reference for Atlantica Online — built straight from the game client[/I][/SIZE][/CENTER]
+
+[HR][/HR]
+
+Hey epvp,
+
+I got tired of hunting across half-dead wikis for Atlantica data, so I built my own — a full reference site that extracts [B]everything from the game client itself[/B] and cross-links it. No scraping, no manual data entry: point it at your Atlantica install, run one command, and you get a searchable local wiki.
+
+[IMG]https://raw.githubusercontent.com/neuronet77/atlantica_online_codex/master/docs/screenshots/01-home.png[/IMG]
+
+[SIZE="4"][B]What's in it[/B][/SIZE]
+[LIST]
+[*][B]Quests[/B] — 5,500+ with full narrative, goals, rewards and chain links
+[*][B]Items[/B] — 22,000+ with real icons, crafting recipes, drop sources and shop prices
+[*][B]Equipment Sets[/B] — set bonuses by piece count (Diablo-style)
+[*][B]Monsters[/B] — stats, skills, 13,000+ drops [I]and[/I] spawn locations
+[*][B]Maps[/B] — the actual in-game top-down textures with every monster/NPC pinned, plus town/dungeon/portal entrances — zoomable & pannable
+[*][B]NPCs[/B] — quests offered, shop/exchange, and their locations
+[*][B]Classes[/B] — all 13 main-character classes (Knight → Celestial Hunter) with stats, basic attack, formation and the full specialization tree
+[*][B]Mercenaries[/B] — 1,300+ with stats, skills and recruitment cost
+[*][B]Shops, Magic & Craft skills, Combo magic, Artifact engraving[/B]
+[/LIST]
+Everything is [B]cross-linked[/B] (monster → its map → the other monsters there → their drops → who crafts with them…) and there's a [B]global search[/B] across every domain.
+
+[SIZE="4"][B]The map viewer[/B][/SIZE]
+The best part, imo — I cracked the client's obfuscated map textures and calibrated the spawn coordinates, so you get the real map with markers exactly where things are:
+
+[IMG]https://raw.githubusercontent.com/neuronet77/atlantica_online_codex/master/docs/screenshots/02-map-rome.png[/IMG]
+
+[SIZE="4"][B]A few more shots[/B][/SIZE]
+[SPOILER]
+Monster page (stats, location, drops):
+[IMG]https://raw.githubusercontent.com/neuronet77/atlantica_online_codex/master/docs/screenshots/03-monster.png[/IMG]
+
+Item with set bonuses:
+[IMG]https://raw.githubusercontent.com/neuronet77/atlantica_online_codex/master/docs/screenshots/04-item-set.png[/IMG]
+
+Class page (game-accurate):
+[IMG]https://raw.githubusercontent.com/neuronet77/atlantica_online_codex/master/docs/screenshots/05-class-knight.png[/IMG]
+
+Maps index:
+[IMG]https://raw.githubusercontent.com/neuronet77/atlantica_online_codex/master/docs/screenshots/06-maps.png[/IMG]
+[/SPOILER]
+
+[SIZE="4"][B]How it works / setup[/B][/SIZE]
+It's [B]Next.js + MariaDB[/B] with a Node ETL pipeline that decrypts the client's own files (no external data dumps).
+[LIST=1]
+[*][ICODE]npm install[/ICODE]
+[*][ICODE]cp .env.example .env[/ICODE] and set your client path + DB login (language is configurable — ENG/GER/RUS/…)
+[*][ICODE]npm run codex[/ICODE]  — creates the DB and fills it from the client (~1 minute)
+[*][ICODE]npm run dev[/ICODE]  — open [ICODE]http://localhost:4000[/ICODE]
+[/LIST]
+
+[SIZE="4"][B]Download / source[/B][/SIZE]
+Open source, MIT-spirited, PRs welcome:
+[URL="https://github.com/neuronet77/atlantica_online_codex"][B]github.com/neuronet77/atlantica_online_codex[/B][/URL]
+
+[SIZE="1"][I]Unofficial, fan-made reference. Not affiliated with, endorsed by, or sponsored by NDOORS / Valofe. All game data and assets remain the property of their respective owners; nothing copyrighted is redistributed — the tool reads your own local client.[/I][/SIZE]
